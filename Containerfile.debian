@@ -34,6 +34,8 @@ RUN apt-get update --yes && apt-get install --yes \
         'libx264-dev' \
         'libx265-dev' \
         'lsb-release' \
+        'nodejs' \
+        'npm' \
         'pkg-config' \
         'pngquant' \
         'python3' \
@@ -65,6 +67,7 @@ RUN apt-get update --yes && apt-get install --yes \
                 --enable-nvenc \
                 --enable-pngquant \
                 --enable-qsv \
+                --enable-vue_build \
                 --python=python3 \
         && \
         make DESTDIR='/tvheadend' -j$(($(nproc) - 1)) install
